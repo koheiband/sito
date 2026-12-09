@@ -41,6 +41,28 @@ window.KOHEI_LIVE = [
     venue: "Pulp",
     tickets: null,
     info: "https://www.instagram.com/pulp_musicclub/"
+  },
+  {
+    date: "2027-02-12",
+    city: "Catania",
+    country: "IT",
+    venue: "Zō",
+    tickets: null,
+    note: { it: "Release party · in apertura a MADMADMAD", en: "Release party · opening for MADMADMAD" }
+  },
+  {
+    date: "2027-03-13",
+    city: "Campobasso",
+    country: "IT",
+    venue: "Overground",
+    tickets: null
+  },
+  {
+    date: "2027-03-14",
+    city: "Benevento",
+    country: "IT",
+    venue: "Kindergarten",
+    tickets: null
   }
 
   /* Esempio per aggiungere un'altra data (togli i commenti e la virgola va prima):
