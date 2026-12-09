@@ -229,6 +229,13 @@
         st.text ? el("span", { class: st.upcoming ? "release__status" : "", text: st.text }) : null
       ]);
       var body = el("div", { class: "release__body" }, [meta, el("h3", { class: "release__title", text: r.title })]);
+      var lab = r.label && C.labels && C.labels[r.label];
+      if (lab) {
+        var logo = lab.logo ? el("img", { class: "release__label-logo", src: lab.logo, alt: "", width: "189", height: "240", loading: "lazy", decoding: "async" }) : null;
+        var labEl = lab.url ? extLink(lab.url, lab.name, "release__label-link") : el("span", { text: lab.name });
+        if (lab.url && logo) labEl.insertBefore(logo, labEl.firstChild);
+        body.appendChild(el("p", { class: "release__label" }, lab.url ? [labEl] : [logo, labEl]));
+      }
 
       if (r.tracks && r.tracks.length) {
         body.appendChild(el("p", { class: "release__tracks-label", text: t("music.tracklist") }));
@@ -252,7 +259,7 @@
       }
       var cover = img(r.cover, r.coverAlt, 1200, 1200);
       cover.classList.add("release__cover");
-      var soon = r.upcoming && !isISODate(r.date);
+      var soon = r.upcoming && st.upcoming;   // semitrasparente finché non esce
       root.appendChild(el("article", { class: "release" + (soon ? " release--soon" : ""), id: slug(r.title) }, [
         el("figure", { class: "release__figure" }, [
           cover,

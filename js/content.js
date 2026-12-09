@@ -53,11 +53,28 @@ window.KOHEI_CONTENT = {
     }
   },
 
+  /* ---------- Etichette ----------
+     Nelle uscite si richiama con label: "vina" (logo + nome sotto il titolo).
+     url: null → nome senza link.                                              */
+  labels: {
+    vina: {
+      name: "Vina Records",
+      logo: "assets/img/logo-vina-records.webp",
+      url: null
+    }
+  },
+
   /* ---------- News (sezione subito sotto l'hero) ----------
      Una riga per notizia: data · testo · link. La più recente va in cima.
      link.href può puntare a una sezione del sito (es. "#graphene-cult")
      o a un sito esterno.                                                     */
   news: [
+    {
+      date: "2026-12-09",
+      text: { it: "KŌHEI entrano nel roster di Vina Records: Everything Looks Real esce il 12 febbraio 2027 in co-produzione con Vina Records, anticipato dal singolo Claustrophobia il 7 gennaio.",
+              en: "KŌHEI join the Vina Records roster: Everything Looks Real is out on 12 February 2027, co-released with Vina Records, preceded by the single Claustrophobia on 7 January." },
+      link: { label: { it: "Scopri", en: "More" }, href: "#everything-looks-real" }
+    },
     {
       date: "2026-11-10",
       text: { it: "È online la nostra live session registrata con Live From Casetta.",
@@ -99,6 +116,20 @@ window.KOHEI_CONTENT = {
            dopo compare l'anno. null + upcoming:true → "Prossimamente".   */
   releases: [
     {
+      title: "Claustrophobia",
+      type: { it: "Singolo", en: "Single" },
+      date: "2027-01-07",
+      upcoming: true,   // copertina semitrasparente fino al giorno di uscita
+      label: "vina",
+      cover: "assets/img/cover-claustrophobia-1200.webp",
+      coverAlt: {
+        it: "Copertina di Claustrophobia: illustrazione in bianco e nero di una figura in tuta a pois, appesa a dei fili come una marionetta, con le braccia piegate sopra la testa e la bocca spalancata.",
+        en: "Claustrophobia cover: black and white illustration of a figure in a polka-dot jumpsuit hanging from strings like a puppet, arms folded over its head and mouth wide open."
+      },
+      tracks: [],
+      links: []
+    },
+    {
       title: "Graphene Cult",
       type: { it: "Singolo", en: "Single" },
       date: "2026-10-16",
@@ -123,8 +154,9 @@ window.KOHEI_CONTENT = {
     {
       title: "Everything Looks Real",
       type: { it: "Album", en: "Album" },
-      date: null,
-      upcoming: true,
+      date: "2027-02-12",
+      upcoming: true,   // copertina semitrasparente fino al giorno di uscita
+      label: "vina",
       cover: "assets/img/cover-everything-looks-real-1200.webp",
       coverAlt: {
         it: "Copertina di Everything Looks Real: illustrazione in bianco e nero di un circo in una piazza, con due figure mascherate che ballano e un cane seduto su un piedistallo.",
