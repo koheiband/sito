@@ -213,6 +213,14 @@
     if (r.upcoming) return { text: t("music.soon"), upcoming: true };
     return { text: isPlaceholder(r.date) ? r.date : "", upcoming: false };
   }
+  // badgeFrom / badgeUntil ("AAAA-MM-GG", facoltativi): finestra in cui il bollino è visibile
+  function showBadge(r) {
+    if (!r.badge) return false;
+    var today = todayISO();
+    if (isISODate(r.badgeFrom) && today < r.badgeFrom) return false;
+    if (isISODate(r.badgeUntil) && today >= r.badgeUntil) return false;
+    return true;
+  }
   function renderReleases() {
     var root = document.getElementById("releases");
     if (!root) return;
@@ -263,7 +271,7 @@
       root.appendChild(el("article", { class: "release" + (soon ? " release--soon" : ""), id: slug(r.title) }, [
         el("figure", { class: "release__figure" }, [
           cover,
-          r.badge ? el("span", { class: "release__badge" }, [el("span", { text: loc(r.badge) })]) : null,
+          showBadge(r) ? el("span", { class: "release__badge" }, [el("span", { text: loc(r.badge) })]) : null,
           r.credit ? el("figcaption", null, [creditLine(r.credit)]) : null
         ]),
         body

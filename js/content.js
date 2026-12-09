@@ -37,7 +37,7 @@ window.KOHEI_CONTENT = {
   credits: {
     artwork: {
       label: { it: "Artwork", en: "Artwork" },
-      works: { it: "Everything Looks Real e Graphene Cult", en: "Everything Looks Real and Graphene Cult" },
+      works: { it: "Everything Looks Real, Graphene Cult e Claustrophobia", en: "Everything Looks Real, Graphene Cult and Claustrophobia" },
       name: "@alfio_ciada",
       url: "https://www.instagram.com/alfio_ciada/"
     },
@@ -60,7 +60,7 @@ window.KOHEI_CONTENT = {
     vina: {
       name: "Vina Records",
       logo: "assets/img/logo-vina-records.webp",
-      url: null
+      url: "https://www.vinarecords.com"
     }
   },
 
@@ -126,8 +126,13 @@ window.KOHEI_CONTENT = {
         it: "Copertina di Claustrophobia: illustrazione in bianco e nero di una figura in tuta a pois, appesa a dei fili come una marionetta, con le braccia piegate sopra la testa e la bocca spalancata.",
         en: "Claustrophobia cover: black and white illustration of a figure in a polka-dot jumpsuit hanging from strings like a puppet, arms folded over its head and mouth wide open."
       },
+      badge: "New release",
+      badgeFrom: "2027-01-07",   // il bollino compare da questo giorno
       tracks: [],
-      links: []
+      credit: "artwork",
+      links: [
+        { name: "Presave", url: "https://ffm.to/kohei-claustrophobia", presave: true }
+      ]
     },
     {
       title: "Graphene Cult",
@@ -135,6 +140,7 @@ window.KOHEI_CONTENT = {
       date: "2026-10-16",
       released: true,   // già disponibile: niente "In uscita il …"
       badge: "New release",   // bollino sulla copertina; togliere la riga per nasconderlo
+      badgeUntil: "2027-01-07",  // dal 7 gennaio il bollino passa a Claustrophobia
       cover: "assets/img/cover-graphene-cult-1200.webp",
       coverAlt: {
         it: "Copertina di Graphene Cult: illustrazione in bianco e nero di una figura con le corna, avvolta in un maglione di lana irto di spine, che balla su una gamba sola.",
