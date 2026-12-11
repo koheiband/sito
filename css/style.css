@@ -282,9 +282,10 @@ a.is-placeholder { cursor: not-allowed; }
 .release__meta { font-size: .9rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 .25rem; }
 .release__status { color: var(--black); font-weight: 700; }
 .release__title { font-family: var(--font-display); font-size: clamp(2.25rem, 7vw, 3.75rem); line-height: .9; text-transform: uppercase; color: var(--black); }
-.release__label { display: flex; align-items: center; gap: .6rem; margin: .9rem 0 0; font-size: .9rem; text-transform: uppercase; letter-spacing: .08em; color: var(--black); }
-.release__label-link { display: inline-flex; align-items: center; gap: .6rem; color: inherit; }
-.release__label-logo { height: 2.75rem; width: auto; }
+.release__label { white-space: nowrap; }
+.release__label-link { color: inherit; }
+.release__art { position: relative; }
+.release__label-logo { position: absolute; right: 4%; bottom: 4%; width: 16%; height: auto; }
 .release__tracks-label { margin: 1.25rem 0 .25rem; font-size: .9rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
 .release__tracks { counter-reset: t; }
 .release__tracks li { counter-increment: t; }

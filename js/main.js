@@ -232,18 +232,14 @@
     var list = C.releases.slice().sort(function (a, b) { return when(a) < when(b) ? 1 : -1; });
     list.forEach(function (r) {
       var st = releaseStatus(r);
+      var lab = r.label && C.labels && C.labels[r.label];
       var meta = el("p", { class: "release__meta" }, [
         loc(r.type), st.text ? " · " : "",
-        st.text ? el("span", { class: st.upcoming ? "release__status" : "", text: st.text }) : null
+        st.text ? el("span", { class: st.upcoming ? "release__status" : "", text: st.text }) : null,
+        lab ? " · " : null,
+        lab ? el("span", { class: "release__label" }, ["by ", lab.url ? extLink(lab.url, lab.name, "release__label-link") : lab.name]) : null
       ]);
       var body = el("div", { class: "release__body" }, [meta, el("h3", { class: "release__title", text: r.title })]);
-      var lab = r.label && C.labels && C.labels[r.label];
-      if (lab) {
-        var logo = lab.logo ? el("img", { class: "release__label-logo", src: lab.logo, alt: "", width: "189", height: "240", loading: "lazy", decoding: "async" }) : null;
-        var labEl = lab.url ? extLink(lab.url, lab.name, "release__label-link") : el("span", { text: lab.name });
-        if (lab.url && logo) labEl.insertBefore(logo, labEl.firstChild);
-        body.appendChild(el("p", { class: "release__label" }, lab.url ? [labEl] : [logo, labEl]));
-      }
 
       if (r.tracks && r.tracks.length) {
         body.appendChild(el("p", { class: "release__tracks-label", text: t("music.tracklist") }));
@@ -270,7 +266,10 @@
       var soon = r.upcoming && st.upcoming;   // semitrasparente finché non esce
       root.appendChild(el("article", { class: "release" + (soon ? " release--soon" : ""), id: slug(r.title) }, [
         el("figure", { class: "release__figure" }, [
-          cover,
+          el("div", { class: "release__art" }, [
+            cover,
+            lab && lab.logo ? el("img", { class: "release__label-logo", src: lab.logo, alt: lab.name, width: "315", height: "400", loading: "lazy", decoding: "async" }) : null
+          ]),
           showBadge(r) ? el("span", { class: "release__badge" }, [el("span", { text: loc(r.badge) })]) : null,
           r.credit ? el("figcaption", null, [creditLine(r.credit)]) : null
         ]),
